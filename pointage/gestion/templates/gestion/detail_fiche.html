@@ -1,0 +1,93 @@
+{% extends "gestion/base.html" %}
+{% load static %}
+
+{% block title %}Fiche {{ fiche.numero_fiche }}{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow rounded-lg p-6 text-gray-800">
+
+    <!-- Logo centré -->
+    <div class="flex justify-center mb-4">
+        <img src="{% static 'logos/gm.png' %}" class="h-24 w-auto rounded-full shadow-lg" alt="Logo entreprise">
+    </div>
+
+    <!-- Titre unique -->
+    <h1 class="text-3xl font-extrabold text-center mb-6 text-gray-800">
+        Fiche de Pointage – {{ fiche.entreprise_nom }}
+    </h1>
+
+    <div class="grid grid-cols-2 gap-4 mb-6 bg-gray-50 p-4 rounded border">
+        <div>
+            <p><strong>Date de création :</strong> {{ fiche.date_creation }}</p>
+            <p><strong>Date de début :</strong> {{ fiche.date_debut }}</p>
+            <p><strong>Date de fin :</strong> {{ fiche.date_fin }}</p>
+        </div>
+        <div>
+            <p><strong>Secteur :</strong> {{ fiche.secteur_travaux }}</p>
+            <p><strong>Désignation :</strong> {{ fiche.designation_travaux }}</p>
+            <p>
+                <strong>Horaire de quart :</strong> 
+                {% if fiche.horaire_quart %}
+                    Oui ({{ fiche.quart_type }})
+                {% else %}
+                    Non
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="overflow-x-auto mb-6">
+        <table class="table-auto w-full border border-gray-300">
+            <thead>
+                <tr class="bg-gray-100 text-gray-700">
+                    <th class="p-2 border">Employé</th>
+                    <th class="p-2 border">Lundi</th>
+                    <th class="p-2 border">Mardi</th>
+                    <th class="p-2 border">Mercredi</th>
+                    <th class="p-2 border">Jeudi</th>
+                    <th class="p-2 border">Vendredi</th>
+                    <th class="p-2 border">Samedi</th>
+                    <th class="p-2 border">Dimanche</th>
+                    <th class="p-2 border">Total heures</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ligne in fiche.lignes.all %}
+                <tr class="{% cycle 'bg-white' 'bg-gray-50' %}">
+                    <td class="border p-2">{{ ligne.employe }}</td>
+                    <td class="border p-2">{{ ligne.lundi }}</td>
+                    <td class="border p-2">{{ ligne.mardi }}</td>
+                    <td class="border p-2">{{ ligne.mercredi }}</td>
+                    <td class="border p-2">{{ ligne.jeudi }}</td>
+                    <td class="border p-2">{{ ligne.vendredi }}</td>
+                    <td class="border p-2">{{ ligne.samedi }}</td>
+                    <td class="border p-2">{{ ligne.dimanche }}</td>
+                    <td class="border p-2 font-bold">{{ ligne.total_heures }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="p-4 text-center text-gray-500">Aucune ligne de pointage</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="flex justify-between mt-8 text-center">
+        <div class="border-t border-gray-400 w-1/4 pt-2">VISA Directeur</div>
+        <div class="border-t border-gray-400 w-1/4 pt-2">VISA Responsable</div>
+    </div>
+
+    <div class="mt-6 flex gap-4 flex-wrap justify-center">
+        <a href="{% url 'export_pdf' fiche.pk %}"
+           class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Télécharger en PDF</a>
+
+        <!-- 🧱 Nouveau bouton Modifier -->
+        <a href="{% url 'modifier_fiche' fiche.pk %}"
+           class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Modifier</a>
+
+        <button onclick="window.print()"
+                class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Imprimer</button>
+    </div>
+</div>
+{% endblock %}

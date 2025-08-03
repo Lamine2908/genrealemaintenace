@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Fiche {{ fiche.numero_fiche }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header img {
+            max-height: 60px;
+        }
+        h1 {
+            font-size: 18px;
+            text-align: center;
+            margin: 0;
+        }
+        p { margin: 2px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 6px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .signatures {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .signature {
+            width: 40%;
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <img src="{% static 'logos/gm.png' %}" alt="Logo">
+        </div>
+        <div>
+            <h1>{{ fiche.entreprise_nom }}</h1>
+            <p><b>Fiche N°:</b> {{ fiche.numero_fiche }}</p>
+            <p><b>Période :</b> {{ fiche.date_debut }} - {{ fiche.date_fin }}</p>
+        </div>
+    </div>
+
+    <p><b>Secteur :</b> {{ fiche.secteur_travaux }}</p>
+    <p><b>Désignation :</b> {{ fiche.designation_travaux }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employé</th>
+                <th>Lun</th>
+                <th>Mar</th>
+                <th>Mer</th>
+                <th>Jeu</th>
+                <th>Ven</th>
+                <th>Sam</th>
+                <th>Dim</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for ligne in fiche.lignes.all %}
+            <tr>
+                <td>{{ ligne.employe }}</td>
+                <td>{{ ligne.lundi }}</td>
+                <td>{{ ligne.mardi }}</td>
+                <td>{{ ligne.mercredi }}</td>
+                <td>{{ ligne.jeudi }}</td>
+                <td>{{ ligne.vendredi }}</td>
+                <td>{{ ligne.samedi }}</td>
+                <td>{{ ligne.dimanche }}</td>
+                <td>{{ ligne.total_heures }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="signatures">
+        <div class="signature">Directeur</div>
+        <div class="signature">Responsable</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "gestion/base.html" %}
+{% block title %}Gestion des Fiches{% endblock %}
+{% block page_title %}Gestion des Fiches de Pointage{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <a href="{% url 'liste_fiches' %}" class="bg-white shadow rounded-lg p-6 flex flex-col items-center hover:bg-gray-50">
+    <div class="text-blue-600 text-4xl mb-4">📋</div>
+    <h2 class="text-lg font-bold">Lister les fiches</h2>
+    <p class="text-gray-600 text-center">Voir toutes les fiches existantes.</p>
+  </a>
+
+  <a href="{% url 'ajouter_fiche' %}" class="bg-white shadow rounded-lg p-6 flex flex-col items-center hover:bg-gray-50">
+    <div class="text-green-600 text-4xl mb-4">➕</div>
+    <h2 class="text-lg font-bold">Créer une fiche</h2>
+    <p class="text-gray-600 text-center">Ajouter une nouvelle fiche de pointage.</p>
+  </a>
+
+  <a href="/admin/gestion/fichepointage/" class="bg-white shadow rounded-lg p-6 flex flex-col items-center hover:bg-gray-50">
+    <div class="text-orange-600 text-4xl mb-4">⚙</div>
+    <h2 class="text-lg font-bold">Gestion avancée</h2>
+    <p class="text-gray-600 text-center">Accès complet aux fiches via l’administration.</p>
+  </a>
+</div>
+{% endblock %}

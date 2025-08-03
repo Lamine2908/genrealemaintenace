@@ -1,0 +1,10 @@
+{% extends "gestion/base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="p-6">
+  <h1 class="text-2xl font-bold mb-4">Bienvenue, {{ user.first_name|default:user.username }} !</h1>
+  <p class="mb-6">Vous êtes connecté en tant que <strong>{{ user.role }}</strong>.</p>
+  <a href="{% url 'logout' %}" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">Se déconnecter</a>
+</div>
+{% endblock %}

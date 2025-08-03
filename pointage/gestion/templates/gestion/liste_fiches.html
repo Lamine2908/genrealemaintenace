@@ -1,0 +1,46 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Liste des fiches de pointage{% endblock %}
+
+{% block content %}
+<h2 class="text-3xl font-bold mb-6 text-gray-800">Fiches de pointage</h2>
+
+<div class="mb-6">
+    <a href="{% url 'ajouter_fiche' %}" 
+       class="bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">
+       Créer une nouvelle fiche
+    </a>
+</div>
+
+<div class="bg-white shadow rounded-lg overflow-x-auto">
+    <table class="table-auto w-full border-collapse">
+        <thead>
+            <tr class="bg-gray-100 border-b">
+                <th class="p-3 text-left text-gray-700 font-semibold">N° Fiche</th>
+                <th class="p-3 text-left text-gray-700 font-semibold">Période</th>
+                <th class="p-3 text-left text-gray-700 font-semibold">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for fiche in fiches %}
+            <tr class="border-b hover:bg-gray-50">
+                <td class="p-3">{{ fiche.numero_fiche }}</td>
+                <td class="p-3">{{ fiche.date_debut }} AU {{ fiche.date_fin }}</td>
+                <td class="p-3">
+                    <a href="{% url 'detail_fiche' fiche.pk %}" 
+                       class="text-blue-600 hover:underline mr-2">Voir</a>
+                    <a href="{% url 'export_pdf' fiche.pk %}" 
+                       class="text-green-600 hover:underline">Télécharger PDF</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4" class="p-4 text-center text-gray-500">
+                    Aucune fiche n'est encore enregistrée.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

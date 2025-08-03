@@ -1,0 +1,99 @@
+{% extends "gestion/base.html" %}
+{% load static %}
+
+{% block title %}Modifier la fiche #{{ fiche.numero_fiche }}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto bg-white p-8 rounded shadow-lg">
+    <!-- En-tête -->
+    <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center gap-4">
+            {% if fiche.entreprise_logo %}
+                <img src="{{ fiche.entreprise_logo.url }}" alt="Logo" class="w-20 h-20 object-contain">
+            {% else %}
+                <img src="{% static 'logos/gm.png' %}" alt="Logo" class="w-20 h-20 object-contain">
+            {% endif %}
+            <div>
+                <h1 class="text-2xl font-bold">{{ fiche.entreprise_nom }}</h1>
+                <p class="text-gray-600">Fiche de pointage N° {{ fiche.numero_fiche }}</p>
+            </div>
+        </div>
+        <a href="{% url 'liste_fiches' %}"
+           class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">
+           Retour à la liste
+        </a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-8">
+        {% csrf_token %}
+        {{ fiche_form.non_field_errors }}
+        
+        <!-- Champs fiche -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for field in fiche_form %}
+                <div>
+                    <label for="{{ field.id_for_label }}" class="block text-gray-700 font-medium mb-1">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p class="text-red-600 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Lignes du formset -->
+        <h2 class="text-xl font-semibold mt-10 mb-4">Pointage des employés</h2>
+        {{ formset.management_form }}
+        <div class="overflow-x-auto">
+            <table class="min-w-full border border-gray-300">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="border px-4 py-2">Employé</th>
+                        <th class="border px-4 py-2">Lundi</th>
+                        <th class="border px-4 py-2">Mardi</th>
+                        <th class="border px-4 py-2">Mercredi</th>
+                        <th class="border px-4 py-2">Jeudi</th>
+                        <th class="border px-4 py-2">Vendredi</th>
+                        <th class="border px-4 py-2">Samedi</th>
+                        <th class="border px-4 py-2">Dimanche</th>
+                        <th class="border px-4 py-2">Supprimer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for form in formset %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="border px-2 py-2">{{ form.employe }}</td>
+                        <td class="border px-2 py-2">{{ form.lundi }}</td>
+                        <td class="border px-2 py-2">{{ form.mardi }}</td>
+                        <td class="border px-2 py-2">{{ form.mercredi }}</td>
+                        <td class="border px-2 py-2">{{ form.jeudi }}</td>
+                        <td class="border px-2 py-2">{{ form.vendredi }}</td>
+                        <td class="border px-2 py-2">{{ form.samedi }}</td>
+                        <td class="border px-2 py-2">{{ form.dimanche }}</td>
+                        <td class="border px-2 py-2 text-center">
+                            {% if form.DELETE %}
+                                {{ form.DELETE }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Boutons -->
+        <div class="flex justify-end gap-4 mt-8">
+            <a href="{% url 'liste_fiches' %}" 
+               class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600">
+               Annuler
+            </a>
+            <button type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded">
+                Enregistrer les modifications
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

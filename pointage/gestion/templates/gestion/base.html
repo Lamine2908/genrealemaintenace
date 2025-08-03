@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Application de Pointage{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; }
+        .sidebar-item-text {
+            display: inline; /* Default for larger sidebar */
+        }
+        .sidebar-reduced .sidebar-item-text {
+            display: none; /* Hide text when sidebar is reduced */
+        }
+        .sidebar-reduced #sidebar-title {
+            display: none; /* Hide the main title when sidebar is reduced */
+        }
+        .sidebar-reduced .logo-container {
+            justify-content: center; /* Center logo when text is hidden */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div id="sidebar" class="fixed top-0 left-0 h-screen bg-blue-900 text-white w-64 transition-all duration-300 z-40 overflow-hidden">
+        <div class="flex items-center space-x-2 p-4 border-b border-blue-700 logo-container">
+            <img src="{% static 'logos/gm.png' %}" alt="Logo" class="w-10 h-10 rounded-full">
+            <span id="sidebar-title" class="text-lg font-bold sidebar-item-text">
+                <a href="{% url 'page_web' %}">GENERALE MAINTENANCE</a>
+            </span>
+        </div>
+        <nav class="p-2">
+            <ul>
+                <li><a href="{% url 'dashboard' %}" class="block px-4 py-2 hover:bg-blue-700 rounded"><span class="sidebar-item-text">Tableau de bord</span></a></li>
+                <li><a href="{% url 'fiches_home' %}" class="block px-4 py-2 hover:bg-blue-700 rounded"><span class="sidebar-item-text">Gestion des fiches</span></a></li>
+                <li><a href="{% url 'employes_home' %}" class="block px-4 py-2 hover:bg-blue-700 rounded"><span class="sidebar-item-text">Gestion des employés</span></a></li>
+                <li><a href="{% url 'logout' %}" class="block px-4 py-2 text-red-200 hover:bg-blue-700 rounded"><span class="sidebar-item-text">Déconnexion</span></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div id="topbar" class="fixed top-0 left-64 right-0 bg-white shadow p-4 flex justify-between items-center z-30 transition-all duration-300">
+        <button onclick="toggleSidebar()" class="text-xl text-white bg-blue-900 px-3 py-1 rounded hover:bg-blue-800">
+            ⋮
+        </button>
+        <h1 id="dashboard-title" class="text-xl font-semibold">{% block page_title %}Bienvenue{% endblock %}</h1>
+    </div>
+
+    <div id="mainContent" class="ml-64 mt-20 p-6 transition-all duration-300">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('mainContent');
+            const topbar = document.getElementById('topbar');
+            
+            // We no longer hide the dashboard title (dashboard-title)
+            // dashboardTitle.classList.add('hidden'); // This line is removed
+
+            if (sidebar.classList.contains('w-64')) {
+                // Reduce sidebar
+                sidebar.classList.replace('w-64', 'w-16');
+                main.classList.replace('ml-64', 'ml-16');
+                topbar.classList.replace('left-64', 'left-16');
+                sidebar.classList.add('sidebar-reduced'); // Add class to hide text and adjust logo
+                
+            } else {
+                // Expand sidebar
+                sidebar.classList.replace('w-16', 'w-64');
+                main.classList.replace('ml-16', 'ml-64');
+                topbar.classList.replace('left-16', 'left-64');
+                sidebar.classList.remove('sidebar-reduced'); // Remove class to show text and revert logo
+            }
+        }
+    </script>
+
+</body>
+</html>

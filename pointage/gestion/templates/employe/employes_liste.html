@@ -1,0 +1,97 @@
+{% extends "gestion/base.html" %}
+{% block title %}Liste des employés{% endblock %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-6">Employés</h2>
+
+<!-- Barre d'action -->
+<div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <a href="{% url 'ajouter_employe' %}" 
+       class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Ajouter
+    </a>
+
+    <form method="get" class="w-full md:w-1/2">
+        <div class="flex items-center gap-2">
+            <input type="text" name="q" value="{{ query }}" 
+                   placeholder="Rechercher (prénom, nom, adresse, matricule)"
+                   class="flex-1 border border-gray-300 rounded px-4 py-2 focus:ring focus:ring-blue-200">
+            <button type="submit"
+                    class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                Filtrer
+            </button>
+        </div>
+    </form>
+</div>
+<br>
+{% if query %}
+    <!-- Mode carte si recherche -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for e in employes %}
+            <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center">
+                {% if e.photo %}
+                    <img src="{{ e.photo.url }}" alt="Photo de {{ e.prenom }}"
+                         class="w-32 h-32 object-cover rounded-full border mb-4">
+                {% else %}
+                    <div class="w-32 h-32 flex items-center justify-center bg-gray-200 rounded-full border mb-4">
+                        <span class="text-gray-500">Pas de photo</span>
+                    </div>
+                {% endif %}
+
+                <h3 class="text-xl font-semibold mb-2">{{ e.prenom }} {{ e.nom }}</h3>
+                <p class="text-gray-700"><strong>Matricule :</strong> {{ e.matricule }}</p>
+                <p class="text-gray-700"><strong>Téléphone :</strong> {{ e.telephone }}</p>
+                <p class="text-gray-700"><strong>Email :</strong> {{ e.email }}</p>
+                <p class="text-gray-700"><strong>Induction HSE :</strong>
+                    {% if e.induction_hse %}Oui{% else %}Non{% endif %}
+                </p>
+
+                <div class="mt-4 flex gap-3">
+                    <a href="{% url 'detail_employe' e.pk %}" class="text-blue-600 hover:underline">Voir</a>
+                    <a href="{% url 'modifier_employe' e.pk %}" class="text-green-600 hover:underline">Modifier</a>
+                    <a href="{% url 'supprimer_employe' e.pk %}" class="text-red-600 hover:underline">Supprimer</a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-gray-500 col-span-full">
+                Aucun employé trouvé pour "{{ query }}".
+            </p>
+        {% endfor %}
+    </div>
+{% else %}
+    <!-- Mode tableau par défaut -->
+    <div class="bg-white shadow rounded-lg overflow-x-auto">
+        <table class="table-auto w-full border-collapse">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="p-3 text-left">Matricule</th>
+                    <th class="p-3 text-left">Nom</th>
+                    <th class="p-3 text-left">Téléphone</th>
+                    <th class="p-3 text-left">Email</th>
+                    <th class="p-3 text-left">Induction HSE</th>
+                    <th class="p-3 text-left">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for e in employes %}
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="p-3">{{ e.matricule }}</td>
+                    <td class="p-3">{{ e.prenom }} {{ e.nom }}</td>
+                    <td class="p-3">{{ e.telephone }}</td>
+                    <td class="p-3">{{ e.email }}</td>
+                    <td class="p-3">{% if e.induction_hse %}Oui{% else %}Non{% endif %}</td>
+                    <td class="p-3">
+                        <a href="{% url 'detail_employe' e.pk %}" class="text-blue-600 hover:underline">Voir</a> |
+                        <a href="{% url 'modifier_employe' e.pk %}" class="text-green-600 hover:underline">Modifier</a> |
+                        <a href="{% url 'supprimer_employe' e.pk %}" class="text-red-600 hover:underline">Supprimer</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center p-4 text-gray-500">Aucun employé enregistré.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+{% endblock %}

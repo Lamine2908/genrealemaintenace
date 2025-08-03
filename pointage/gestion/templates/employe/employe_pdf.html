@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Identité Employé - {{ employe.prenom }} {{ employe.nom }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 text-[16px] font-sans">
+
+  <!-- ✅ En-tête -->
+  <div class="text-center my-8">
+    <img src="{% static 'images/logo_general_maintenance.png' %}" alt="Logo GENERAL MAINTENANCE"
+         class="h-20 mx-auto mb-4">
+    <h1 class="text-3xl font-bold text-indigo-800 tracking-wide">GENERAL MAINTENANCE</h1>
+  </div>
+
+  <!-- ✅ Carte employé -->
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-10">
+
+    <!-- 👤 Profil -->
+    <div class="flex flex-col items-center text-center space-y-4">
+      {% if employe.photo %}
+        <img src="{{ employe.photo.url }}" alt="Photo de {{ employe.prenom }}"
+             class="w-36 h-36 object-cover rounded-full border-4 border-indigo-700 shadow">
+      {% else %}
+        <div class="w-36 h-36 rounded-full bg-gray-200 flex items-center justify-center border text-sm text-gray-500">
+          Pas de photo
+        </div>
+      {% endif %}
+      <h2 class="text-2xl font-bold text-indigo-700">{{ employe.prenom }} {{ employe.nom }}</h2>
+      <p class="text-lg text-gray-700">Matricule : <span class="font-semibold">{{ employe.matricule }}</span></p>
+      <p class="text-lg text-gray-700">Métier : <span class="font-semibold">{{ employe.metier }}</span></p>
+    </div>
+
+    <!-- 📋 Informations -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 text-[17px]">
+      <div>
+        <p class="text-indigo-700 font-semibold mb-1">📅 Date de naissance</p>
+        <p>{{ employe.date_naissance }}</p>
+      </div>
+      <div>
+        <p class="text-indigo-700 font-semibold mb-1">🏠 Adresse</p>
+        <p>{{ employe.adresse }}</p>
+      </div>
+      <div>
+        <p class="text-indigo-700 font-semibold mb-1">📞 Téléphone</p>
+        <p>{{ employe.telephone }}</p>
+      </div>
+      <div>
+        <p class="text-indigo-700 font-semibold mb-1">📧 Email</p>
+        <p>{{ employe.email }}</p>
+      </div>
+      <div>
+        <p class="text-indigo-700 font-semibold mb-1">🗓️ Création</p>
+        <p>{{ employe.date_creation }}</p>
+      </div>
+      <div>
+        <p class="text-indigo-700 font-semibold mb-1">🔄 Mise à jour</p>
+        <p>{{ employe.date_mise_a_jour }}</p>
+      </div>
+      <div class="md:col-span-2">
+        <p class="text-indigo-700 font-semibold mb-1">🛡️ Induction HSE</p>
+        <p>{% if employe.induction_hse %}Oui{% else %}Non{% endif %}</p>
+      </div>
+    </div>
+
+    <!-- 🔖 Pied de page -->
+    <div class="mt-10 text-center text-sm text-gray-500 italic">
+      © 2025 GENERAL MAINTENANCE — Fiche employé confidentielle
+    </div>
+  </div>
+
+</body>
+</html>
